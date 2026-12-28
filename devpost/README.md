@@ -1,104 +1,27 @@
-# 🏆 Devpost Submission Guide
-
-> **Goal:** by the end of this guide your project is live on Devpost with everything judges need.
-> ⏱ Time needed: ~20 minutes. Do this BEFORE the deadline rush — you can edit until the deadline.
-
----
-
-## 📍 Step 1 — Get set up on Devpost (5 min)
-
-1. Create an account at https://devpost.com (use the same email you registered with).
-2. Open the hackathon page (link is shared by organizers) and click **"Join hackathon"**.
-3. Every team member should join — Devpost lets you add teammates to a submission.
-
-## 📍 Step 2 — Create your project
-
-1. On the hackathon page click **"Submit a project"** (or My Projects → Create project).
-2. Fill in each section using the template below — write it here first, then copy-paste.
-3. Add your teammates under "Team".
-4. Attach your links: **GitHub repo, demo video, slides**.
-5. Click **Submit**. You can keep editing until the deadline.
-
----
-
-# ✍️ Write-Up Template (fill this in, then copy to Devpost)
-
-## Project Title
-
-Short and memorable. Avoid generic names like "Hackathon Project".
-
-Example: SmartAssist — AI Study Companion
-
-## Elevator Pitch (1–2 sentences)
-
-This appears in the project gallery — make it count.
-
-Formula: **[Product] helps [who] do [what] by [how].**
-
-Example: SmartAssist helps students automatically generate flashcards from lecture notes using AI, reducing study prep time.
+# CounterCue
 
 ## Inspiration
 
-What problem made you build this? Who experiences it and why does it matter?
-
-Example: Students spend too much time organizing study materials manually instead of focusing on learning.
+Try reading “It passes between Earth and the Sun.” in 1.1 seconds while watching an eclipse. For the first 0.3 seconds, another caption is still on screen. A transcript can have every word right and still be hard to follow.
 
 ## What it does
 
-2–4 sentences. Focus on what a USER experiences, not the tech.
+CounterCue helps students and teachers repair an existing subtitle file. Paste or import SRT, choose a reading pace and set the lesson length. Scrub the two tracks, lock a cue that must land on a particular moment and download the repaired subtitles.
 
-Example: Upload your lecture notes and SmartAssist instantly turns them into structured flashcards you can review, share, and export.
+## How it works
 
-## How we built it
+The tricky part was borrowing time without pushing the next line into trouble. CounterCue reserves enough milliseconds for every line, then finds the smallest total movement of start and end times. It keeps the words and their order.
 
-List your stack — Devpost also asks for "Built With" tags, so keep this handy:
+## Try breaking it
 
-- **Frontend:** e.g. React, Flutter, Streamlit
-- **Backend:** e.g. Node.js, Python, Firebase
-- **Database:** e.g. Firestore, PostgreSQL, MongoDB
-- **APIs:** e.g. OpenAI, Google Cloud, Firebase Auth
-- **Cloud / Deployment:** e.g. Google Cloud, Vercel, Render
+At 15 characters per second, the 18-second eclipse lesson has four flagged cues. Repair moves the boundaries by 2.834 seconds in total. Lock the second cue and it falls 1.300 seconds short. Unlock it and shrink the lesson to seven seconds. The words need 10.335 seconds, so export stops and the missing 3.335 seconds are visible.
 
-## Challenges we ran into
+## Evidence and limits
 
-Judges love honesty here — a real obstacle + how you handled it.
+The solver matched exhaustive search on 27,000 small cases. The downloaded sample passed reimport with zero further movement. These checks measure timing. Reading comfort and speech alignment still need human review. A next step is to test the repaired track with learners watching the source lesson.
 
-Example: Authentication integration and database synchronization.
+## Setup and credits
 
-## Accomplishments that we're proud of
+Open index.html locally. The app uses HTML, CSS, JavaScript and original SVG artwork.
 
-Example: Successfully deployed a working AI-powered prototype in under 12 hours.
-
-## What we learned
-
-Example: Working with APIs in real-time applications and dividing work under time pressure.
-
-## What's next
-
-Example: Add mobile support, collaboration features, and export integrations.
-
----
-
-# 🔗 Required Links Checklist
-
-- [ ] **GitHub repository** (public! test in incognito)
-- [ ] **Demo video** (YouTube link — unlisted is fine, private is NOT)
-- [ ] **Slides** (set sharing to "anyone with the link can view")
-- [ ] **Live demo URL** (if deployed)
-- [ ] At least one **screenshot/image** uploaded to the gallery (projects with images get noticed)
-
----
-
-# 💡 Tips for a Winning Devpost
-
-- **Write for a tired judge.** They read dozens of these — short paragraphs, clear headers, no jargon.
-- **Lead with the problem.** If the problem is believable, the solution is interesting.
-- **Show, don't claim.** "Cut prep time from 2 hours to 5 minutes" beats "very efficient".
-- **Don't leave sections empty.** A short honest sentence is better than nothing.
-
-# ⚠️ Common Mistakes (instant point-losers)
-
-- Private repo or broken video link 🔒
-- Submitting at 11:59 — Devpost gets slow at deadline; submit a draft early, edit after
-- Tagline that says nothing ("A cool app built at a hackathon")
-- Forgetting to actually click **Submit** (a saved draft is not a submission!)
+Muhammad Ahmad set the campaign and design quality goals. OpenAI Codex created the concepts, design, development, tests, documentation and demos.

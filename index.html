@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CounterCue | Subtitle repair bench</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="timing.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="up" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></symbol>
+</defs></svg>
+<header><h1><i></i>CounterCue</h1><span class="tag">Subtitle repair bench</span>
+<button id="import"><svg><use href="#up"/></svg>Import SRT</button>
+<button class="primary" id="save"><svg><use href="#down"/></svg>Download .srt</button></header>
+<main>
+<div class="project"><strong id="name">Solar eclipse.srt</strong><span id="size"></span><button id="reset">Reset example</button></div>
+<section aria-label="Subtitle editor" class="bench">
+<div class="screen">
+<svg id="art" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<radialGradient id="sky"><stop stop-color="#73394a"/><stop offset=".52" stop-color="#292540"/><stop offset="1" stop-color="#101527"/></radialGradient>
+<linearGradient id="fire" x2=".3" y2="1"><stop stop-color="#fff2a1"/><stop offset=".52" stop-color="#ffb336"/><stop offset="1" stop-color="#ff562f"/></linearGradient>
+<radialGradient id="lunar" cx=".8" cy=".4" r=".8"><stop stop-color="#10172a"/><stop offset=".82" stop-color="#1a1931"/><stop offset="1" stop-color="#46304a"/></radialGradient>
+<pattern id="lines" width="5" height="4" patternUnits="userSpaceOnUse"><path stroke="#101625" stroke-opacity=".16" d="M0 1h5"/></pattern>
+</defs>
+<rect width="800" height="400" fill="url(#sky)"/>
+<g id="stars"></g>
+<g stroke="#e7c597" opacity=".45" fill="none" transform="rotate(-18 400 172)">
+<ellipse cx="400" cy="172" rx="327" ry="89"/><ellipse cx="400" cy="172" rx="350" ry="95" stroke-dasharray="3 7"/>
+<path d="M-40 172h880" stroke-dasharray="8 6"/>
+<circle cx="73" cy="172" r="6" fill="#ffe3bb"/><circle cx="727" cy="172" r="6" fill="#ffe3bb"/></g>
+<g id="rays" transform="translate(400 170)"></g>
+<circle cx="400" cy="170" r="107" fill="url(#fire)" stroke="#ffe598" stroke-width="2"/>
+<circle id="moon" cx="460" cy="155" r="101" fill="url(#lunar)" stroke="#ffcf94" stroke-opacity=".6"/>
+<rect width="800" height="400" fill="url(#lines)"/>
+</svg>
+<span id="monitor"></span><span id="clock"></span><div id="caption" tabindex="0"></div>
+</div>
+<aside>
+<h2>Repair settings</h2>
+<div class="fields"><label>Duration <span>sec</span><input id="duration" type="number" min=".001" max="359999.999" step=".001" required value="18"></label>
+<label>Reading limit <span>chars/s</span><input id="rate" type="number" min="1" max="100" required value="15"></label></div>
+<div id="status" role="status"></div>
+<div class="switch" aria-label="Preview timing" role="group"><button id="raw">Original</button><button id="fixed">Repaired</button></div>
+</aside>
+<div class="timeline">
+<div class="transport"><button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg></button><output id="position"></output><span id="length"></span><small>Striped = timing issue</small></div>
+<div class="tracks"><div class="labels"><span>Original</span><span>Repaired</span></div>
+<div id="plot"><div id="ruler"></div><div id="source"></div><div id="result"></div><div id="needle"></div>
+<input type="range" aria-label="Seek caption preview" step="1" min="0" id="seek"></div></div>
+</div>
+</section>
+<section class="sheet"><div class="sheetTitle"><h2>Cue sheet</h2><span>Jump to a line or lock its original times.</span></div>
+<div class="row headings"><span>Cue</span><span>Original</span><span>Repaired</span><span>Shift in / out</span><span>Lock</span></div><div id="rows"></div>
+</section>
+</main>
+<dialog aria-labelledby="title"><form method="dialog"><button class="close">Close</button></form>
+<h2 id="title">Import subtitles</h2><label for="file">Open a UTF-8 SRT file</label><input id="file" type="file" accept=".srt,text/plain">
+<label for="paste">Or paste SRT text</label><textarea id="paste" spellcheck="false" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;Watch the Moon."></textarea>
+<p id="error" role="alert"></p><button class="primary" id="apply">Load and repair</button></dialog>
+</body></html>
