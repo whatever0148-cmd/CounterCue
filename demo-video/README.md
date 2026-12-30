@@ -1,4 +1,35 @@
-# CounterCue narrated demonstration
+# CounterCue for 305 CodeFest Session B
+
+[Watch the 86 second demo](https://youtu.be/H9JEZCuvJzc) · [English subtitles](../Walkthrough.srt)
+
+Two captions at once. Which one do you read?
+This is a sample eclipse video for a Miami science club.
+The second line appears three tenths of a second before the first one ends.
+Muhammad Ahmed presents CounterCue for 305 Codefest, Session B.
+At the same instant, switch to Repaired. Now there's just one line.
+But how much time will a Spanish reader need?
+Open Google Sheets in CounterCue and download the template.
+Paste it into cell A1 of a blank sheet. There's no direct sync.
+Column E uses GOOGLETRANSLATE to draft Spanish from the English in D.
+An editor checks each line and types the approved Spanish in column F.
+Copy all six columns back, including the header.
+What happens if we skip review and leave F empty?
+CounterCue stops at F2. A draft never approves itself.
+Let's try the built-in, locally reviewed example.
+This fixture goes through the same checks without contacting Google.
+Switch between English and Spanish. The words change, and so does the timing.
+The second Spanish caption now ends at 4.4 seconds instead of 3.5.
+Check those shifts against the video before you export.
+Download the Spanish SRT. The English track stays separate.
+
+
+## Earlier internal walkthrough
+
+The [81 captions](../CounterCue.srt) from this English walkthrough serve as a timing stress test. The script predates the [Google Sheets workflow](../SHEETS.md).
+
+Muhammad Ahmed set the campaign and design quality goals. OpenAI Codex created the concept, design, code, tests, documentation, demos, sample lesson and original SVG artwork. Google Text-to-Speech provided the walkthrough narration. GOOGLETRANSLATE supplies drafts in Sheets.
+
+## Narration
 
 Which sentence would you read first?
 Pause this eclipse lesson
