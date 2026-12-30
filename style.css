@@ -137,3 +137,5 @@ h2{font-size:23px}
 .long .row>span{font-size:12px}
 @media(max-width:1050px){.long .row>span{font-size:11px}}
 @media(max-width:660px){.transport{flex-wrap:wrap}.long .row>span{grid-column:1/-1}}
+
+#status .review{margin-top:8px;max-width:100%;font-size:14px;padding:5px 10px;line-height:1.3;color:#005b48;border:1px solid currentColor;text-align:left}

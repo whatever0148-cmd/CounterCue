@@ -152,6 +152,32 @@ $('seek').onkeydown = event => {
   now = Math.max(0, Math.min(span,now+(event.key==='ArrowRight'?1:-1)*(event.shiftKey?1:100)))
   draw()
 }
+// Ask for a human sync check at the boundary that moved furthest.
+function reviewShift(status) {
+  let delta = 0, index, edge
+  plan.output.forEach((cue,i)=>{
+    for (const key of ['start','end']) {
+      const change = cue[key]-cues[i][key]
+      if (Math.abs(change) <= Math.abs(delta)) continue
+      delta = change
+      index = i
+      edge = key
+    }
+  })
+  if (!delta) return
+  const label = 'Review cue '+(index+1)+' · '+edge+' '+sec(Math.abs(delta))+' s '+(delta<0?'earlier':'later')
+  const review = el('button', label)
+  review.className = 'review'
+  review.onclick = ()=>{
+    pause()
+    const cue = plan.output[index]
+    now = edge==='start' ? cue.start : cue.end-1
+    mode(false)
+    $('fixed').focus({preventScroll:true})
+    document.querySelector('.bench').scrollIntoView({block:'start'})
+  }
+  status.append(review)
+}
 function update(){
   pause()
   const rate = +$('rate').value
@@ -166,13 +192,21 @@ function update(){
   if (!valid) status.replaceChildren(el('strong','Check settings'),'Use 0.001 to 359999.999 seconds and a whole reading limit from 1 to 100.')
   else if (!plan.output) {
     status.replaceChildren(el('strong',sec(plan.errors[0].deficit)+' s short'))
-    plan.errors.forEach(e=>status.append(el('div',e.available<0 ? e.region+' has reversed bounds by '+sec(-e.available)+' s. Total deficit '+sec(e.deficit)+' s.' : e.region+' needs '+sec(e.need)+' s, has '+sec(e.available)+' s. Deficit '+sec(e.deficit)+' s.')))
+    plan.errors.forEach(e=>{
+      const plural = e.region.startsWith('Cues ')
+      const have = plural ? ' have ' : ' has '
+      const detail = e.available<0
+        ? have+'reversed bounds by '+sec(-e.available)+' s. Total deficit '
+        : (plural?' need ':' needs ')+sec(e.need)+' s,'+have+sec(e.available)+' s. Deficit '
+      status.append(el('div',e.region+detail+sec(e.deficit)+' s.'))
+    })
     status.append(locks.size?'Check locks, duration or reading limit.':'Extend the duration or raise the reading limit.')
   } else {
     const flagged = issues.filter(v=>v.length).length
     status.replaceChildren(el('strong',flagged ? flagged+(flagged===1?' flagged cue repaired':' flagged cues repaired') : 'All cues fit'),
       el('div','Minimum total shift '+sec(plan.movement)+' s across starts and ends.'),
       el('div',cues.length===1?'Caption text preserved.':'All '+cues.length+' captions kept in order.'))
+    reviewShift(status)
   }
   $('save').disabled = $('fixed').disabled = !plan.output
   $('seek').max = span

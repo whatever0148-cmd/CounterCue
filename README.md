@@ -18,6 +18,14 @@ Open **index.html** in a current desktop or mobile browser. Keep app.js, timing.
 4. Set duration to 7. The six cues need 10.335 seconds. Export stays disabled until all constraints fit. Reset the example for a feasible repair.
 5. Choose **Import SRT** to paste or select a UTF-8 file. Import resets locks and uses the last ending time as an initial duration. Enter the actual video duration and choose a reading limit. Changes recalculate immediately. **Download .srt** always exports the repaired track.
 
+## Which line should I listen to first?
+
+A file can pass every timing check while a sentence appears too early. **Review cue** jumps to the start or end that moved furthest. Switch to Original at the same instant and compare. Check the sound in your source video before accepting the change.
+
+Try the [81 captions from our own walkthrough](CounterCue.srt). Set the duration to 135.800 seconds. At 15 characters per second, 41 captions have timing flags. After repair there are zero flags, but cue 74 now starts 1.586 seconds earlier. At 17 characters per second the largest change is 0.524 seconds at cue 22. Neither setting tells us whether viewers can understand the lesson.
+
+Run **node qa.js** to repeat the checks, including a one millisecond shortfall and the first duration that permits export. The [six slide presentation](CounterCue.pdf) walks through the eclipse example.
+
 ## What the numbers mean
 
 Each cue gets at least its Unicode code point count divided by the chosen rate, rounded up to whole milliseconds. Spaces, punctuation and each normalised line break count. The default 15 is adjustable. It is a teaching example, not a universal reading standard.

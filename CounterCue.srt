@@ -1,0 +1,323 @@
+1
+00:00:00,000 --> 00:00:02,332
+Which sentence would you read first?
+
+2
+00:00:02,342 --> 00:00:03,752
+Pause this eclipse lesson
+
+3
+00:00:03,752 --> 00:00:05,316
+at two and a half seconds.
+
+4
+00:00:05,326 --> 00:00:06,876
+Two captions are on screen
+
+5
+00:00:06,876 --> 00:00:07,910
+at the same time.
+
+6
+00:00:07,920 --> 00:00:09,340
+Switch to Repaired.
+
+7
+00:00:09,340 --> 00:00:11,131
+One sentence remains.
+
+8
+00:00:11,141 --> 00:00:12,811
+The words are identical.
+
+9
+00:00:12,811 --> 00:00:14,697
+Only the timing changed.
+
+10
+00:00:14,707 --> 00:00:16,727
+CounterCue is a subtitle editor
+
+11
+00:00:16,727 --> 00:00:18,105
+for short lessons.
+
+12
+00:00:18,115 --> 00:00:19,105
+It runs locally,
+
+13
+00:00:19,105 --> 00:00:20,869
+with a silent test scene.
+
+14
+00:00:20,879 --> 00:00:22,209
+The orange stripes mark
+
+15
+00:00:22,209 --> 00:00:23,846
+possible timing problems.
+
+16
+00:00:23,856 --> 00:00:24,976
+The green track shows
+
+17
+00:00:24,976 --> 00:00:26,302
+the proposed repair.
+
+18
+00:00:26,312 --> 00:00:27,612
+Select the second cue
+
+19
+00:00:27,612 --> 00:00:29,036
+to find the conflict.
+
+20
+00:00:29,046 --> 00:00:31,506
+It starts at 2.4 seconds.
+
+21
+00:00:31,506 --> 00:00:33,901
+The first ends at 2.7.
+
+22
+00:00:33,911 --> 00:00:35,211
+That's three tenths of a second
+
+23
+00:00:35,211 --> 00:00:36,408
+of overlap.
+
+24
+00:00:36,418 --> 00:00:37,638
+But fixing the overlap alone
+
+25
+00:00:37,638 --> 00:00:39,275
+would miss something.
+
+26
+00:00:39,285 --> 00:00:41,605
+Count the spaces and punctuation.
+
+27
+00:00:41,605 --> 00:00:44,033
+This line has 36 characters.
+
+28
+00:00:44,043 --> 00:00:45,583
+The original gives it
+
+29
+00:00:45,583 --> 00:00:47,020
+just 1.1 seconds.
+
+30
+00:00:47,030 --> 00:00:49,180
+At 15 characters per second,
+
+31
+00:00:49,180 --> 00:00:50,853
+it needs 2.4.
+
+32
+00:00:50,863 --> 00:00:52,643
+That's a setting you can change,
+
+33
+00:00:52,643 --> 00:00:54,725
+not a universal reading speed.
+
+34
+00:00:54,735 --> 00:00:55,615
+Watch what happens
+
+35
+00:00:55,615 --> 00:00:57,066
+to the two boundaries.
+
+36
+00:00:57,076 --> 00:00:58,366
+The first caption ends
+
+37
+00:00:58,366 --> 00:01:00,224
+three tenths of a second earlier.
+
+38
+00:01:00,234 --> 00:01:01,844
+The second starts on time
+
+39
+00:01:01,844 --> 00:01:04,147
+and stays for 1.3 seconds longer.
+
+40
+00:01:04,157 --> 00:01:05,287
+All six captions keep
+
+41
+00:01:05,287 --> 00:01:06,918
+their words and their order.
+
+42
+00:01:06,928 --> 00:01:08,128
+The solver adds up
+
+43
+00:01:08,128 --> 00:01:10,181
+how far each start and end moves.
+
+44
+00:01:10,191 --> 00:01:11,911
+It finds the smallest total shift
+
+45
+00:01:11,911 --> 00:01:13,528
+that meets the timing rules.
+
+46
+00:01:13,538 --> 00:01:15,638
+Here, that's 2.834 seconds
+
+47
+00:01:15,638 --> 00:01:17,896
+across the entire file.
+
+48
+00:01:17,906 --> 00:01:19,246
+Now imagine the second cue
+
+49
+00:01:19,246 --> 00:01:21,102
+has to match an animation.
+
+50
+00:01:21,112 --> 00:01:23,071
+Lock its original times.
+
+51
+00:01:23,081 --> 00:01:24,341
+That leaves a gap
+
+52
+00:01:24,341 --> 00:01:26,479
+of 1.3 seconds in reading time.
+
+53
+00:01:26,489 --> 00:01:28,409
+The download button turns off.
+
+54
+00:01:28,419 --> 00:01:29,999
+Unlock it, then shorten
+
+55
+00:01:29,999 --> 00:01:32,121
+the lesson to seven seconds.
+
+56
+00:01:32,131 --> 00:01:33,651
+Even with no gaps,
+
+57
+00:01:33,651 --> 00:01:36,371
+the captions need 10.335 seconds.
+
+58
+00:01:36,381 --> 00:01:37,821
+CounterCue shows exactly
+
+59
+00:01:37,821 --> 00:01:39,518
+how much time is missing.
+
+60
+00:01:39,528 --> 00:01:40,518
+Reset the lesson
+
+61
+00:01:40,518 --> 00:01:42,386
+and download the repaired file.
+
+62
+00:01:42,396 --> 00:01:44,036
+Let's import that same file
+
+63
+00:01:44,036 --> 00:01:45,345
+to check the result.
+
+64
+00:01:45,355 --> 00:01:46,705
+Six cues come back.
+
+65
+00:01:46,705 --> 00:01:49,051
+The required shift is now zero.
+
+66
+00:01:49,061 --> 00:01:50,171
+There's a second check
+
+67
+00:01:50,171 --> 00:01:51,574
+behind the interface.
+
+68
+00:01:51,584 --> 00:01:53,054
+For three short cues,
+
+69
+00:01:53,054 --> 00:01:55,585
+an independent test tries every schedule
+
+70
+00:01:55,595 --> 00:01:56,965
+on a tiny time grid,
+
+71
+00:01:56,965 --> 00:01:59,266
+including every combination of locks.
+
+72
+00:01:59,276 --> 00:02:00,786
+Across 27,000 cases,
+
+73
+00:02:00,786 --> 00:02:03,775
+both methods agreed on feasibility
+
+74
+00:02:03,785 --> 00:02:04,835
+and the minimum movement
+
+75
+00:02:04,835 --> 00:02:06,697
+whenever a repair was possible.
+
+76
+00:02:06,707 --> 00:02:07,877
+Timing still needs
+
+77
+00:02:07,877 --> 00:02:08,918
+a human review.
+
+78
+00:02:08,928 --> 00:02:10,588
+CounterCue can't hear the speaker
+
+79
+00:02:10,588 --> 00:02:12,363
+or measure comprehension.
+
+80
+00:02:12,373 --> 00:02:13,873
+Check the subtitles against
+
+81
+00:02:13,873 --> 00:02:15,774
+the real lesson before sharing.
