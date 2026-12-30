@@ -42,3 +42,33 @@ for(const a of inputs) for(const b of inputs) for(const c of inputs){
   }
 }
 console.log('PASS',tested,'grid cases,',feasible,'feasible,',tested-feasible,'infeasible. Parser, export, Unicode, exact fit and lock checks passed.')
+
+const S = require('./sheets')
+const en = [make(0,1000,'Say "Moon".'),make(900,3000,'Look up.')]
+const header = 'Cue\tStart ms\tEnd ms\tEnglish\tSpanish draft\tApproved Spanish'
+const template = S.template(en)
+assert.equal(template,[header,
+  '1\t0\t1000\t"Say ""Moon""."\t=GOOGLETRANSLATE(D2,"en","es")\t',
+  '2\t900\t3000\tLook up.\t=GOOGLETRANSLATE(D3,"en","es")\t'].join('\n'))
+const first = '1\t0\t1000\t"Say ""Moon""."\tDiga Luna.\t"Di ""Luna""."'
+const last = '2\t900\t3000\tLook up.\t\t¡Mira arriba!'
+const filled = [header,first,last].join('\n')
+const es = [make(0,1000,'Di "Luna".'),make(900,3000,'¡Mira arriba!')]
+assert.deepEqual(S.approved('\uFEFF'+filled.replaceAll('\n','\r\n')+'\r\n',en),es)
+assert.deepEqual(S.approved(filled.replace('Diga Luna.','=GOOGLETRANSLATE(D2,"en","es")'),en),es)
+assert.throws(()=>S.approved(template,en),/F2/)
+for (const bad of [
+  '',header+'\n'+first,filled+'\n'+last,filled+'\tmore',filled.replace('Cue','ID'),
+  [header,last,first].join('\n'),filled.replace('2\t900','1\t900'),
+  filled.replace('900','901'),filled.replace('3000','3e3'),filled.replace('900','900.0'),
+  filled.replace('Look up.','Look up!'),filled.replace('Diga Luna.','=NOW()'),
+  filled.replace('¡Mira arriba!','  '),filled.replace('¡Mira arriba!','"unfinished'),
+  filled.replace('¡Mira arriba!','"Hola"extra'),filled.replace('¡Mira arriba!','#REF!'),
+  filled.replace('¡Mira arriba!','"Dos\nlíneas"'),filled.replace('¡Mira arriba!','"Dos\tceldas"')
+]) assert.throws(()=>S.approved(bad,en),Error,bad)
+for (const unsafe of ['=1',' +1','-1','@x','\u200B=1','＝1','a\tb','a\nb','a\rb','a\u2028b','a\0b','\u200B']){
+  assert.throws(()=>S.template([make(0,1,unsafe)]))
+  assert.throws(()=>S.approved(filled.replace('¡Mira arriba!',unsafe),en))
+}
+assert.throws(()=>S.template([make('=1',1)]))
+console.log('PASS Sheets template, quoted cells, order, timing, source, approvals and export safety')

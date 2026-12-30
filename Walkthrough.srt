@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:01,791
+Two captions at once.
+
+2
+00:00:01,791 --> 00:00:03,811
+Which one do you read?
+
+3
+00:00:03,821 --> 00:00:05,817
+This is a sample eclipse video
+
+4
+00:00:05,817 --> 00:00:07,668
+for a Miami science club.
+
+5
+00:00:07,678 --> 00:00:09,108
+The second line appears
+
+6
+00:00:09,108 --> 00:00:10,568
+three tenths of a second
+
+7
+00:00:10,568 --> 00:00:12,380
+before the first one ends.
+
+8
+00:00:12,390 --> 00:00:14,407
+Muhammad Ahmed presents
+
+9
+00:00:14,407 --> 00:00:16,804
+CounterCue for 305 Codefest,
+
+10
+00:00:16,804 --> 00:00:17,999
+Session B.
+
+11
+00:00:18,009 --> 00:00:19,469
+At the same instant,
+
+12
+00:00:19,469 --> 00:00:21,059
+switch to Repaired.
+
+13
+00:00:21,059 --> 00:00:23,249
+Now there's just one line.
+
+14
+00:00:23,259 --> 00:00:24,739
+But how much time
+
+15
+00:00:24,739 --> 00:00:26,238
+will a Spanish reader need?
+
+16
+00:00:26,248 --> 00:00:28,142
+Open Google Sheets in CounterCue
+
+17
+00:00:28,142 --> 00:00:30,442
+and download the template.
+
+18
+00:00:30,452 --> 00:00:32,380
+Paste it into cell A1
+
+19
+00:00:32,380 --> 00:00:33,520
+of a blank sheet.
+
+20
+00:00:33,520 --> 00:00:35,536
+There's no direct sync.
+
+21
+00:00:35,546 --> 00:00:37,862
+Column E uses GOOGLETRANSLATE
+
+22
+00:00:37,862 --> 00:00:39,042
+to draft Spanish
+
+23
+00:00:39,042 --> 00:00:40,624
+from the English in D.
+
+24
+00:00:40,634 --> 00:00:42,720
+An editor checks each line
+
+25
+00:00:42,720 --> 00:00:44,220
+and types the approved Spanish
+
+26
+00:00:44,220 --> 00:00:45,232
+in column F.
+
+27
+00:00:45,242 --> 00:00:47,168
+Copy all six columns back,
+
+28
+00:00:47,168 --> 00:00:48,974
+including the header.
+
+29
+00:00:48,984 --> 00:00:51,310
+What happens if we skip review
+
+30
+00:00:51,310 --> 00:00:52,548
+and leave F empty?
+
+31
+00:00:52,558 --> 00:00:54,873
+CounterCue stops at F2.
+
+32
+00:00:54,873 --> 00:00:55,903
+A draft never
+
+33
+00:00:55,903 --> 00:00:57,663
+approves itself.
+
+34
+00:00:57,673 --> 00:00:59,487
+Let's try the built-in,
+
+35
+00:00:59,487 --> 00:01:01,667
+locally reviewed example.
+
+36
+00:01:01,677 --> 00:01:03,893
+This fixture goes through the same checks
+
+37
+00:01:03,893 --> 00:01:05,790
+without contacting Google.
+
+38
+00:01:05,800 --> 00:01:08,257
+Switch between English and Spanish.
+
+39
+00:01:08,257 --> 00:01:09,847
+The words change,
+
+40
+00:01:09,847 --> 00:01:11,631
+and so does the timing.
+
+41
+00:01:11,641 --> 00:01:14,046
+The second Spanish caption
+
+42
+00:01:14,046 --> 00:01:16,187
+now ends at 4.4 seconds
+
+43
+00:01:16,187 --> 00:01:17,557
+instead of 3.5.
+
+44
+00:01:17,567 --> 00:01:19,731
+Check those shifts against the video
+
+45
+00:01:19,731 --> 00:01:21,105
+before you export.
+
+46
+00:01:21,115 --> 00:01:23,423
+Download the Spanish SRT.
+
+47
+00:01:23,423 --> 00:01:25,873
+The English track stays separate.

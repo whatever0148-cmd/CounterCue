@@ -1,0 +1,7 @@
+Cue	Start ms	End ms	English	Spanish draft	Approved Spanish
+1	500	2700	Watch the Moon.	=GOOGLETRANSLATE(D2,"en","es")	
+2	2400	3500	It passes between Earth and the Sun.	=GOOGLETRANSLATE(D3,"en","es")	
+3	5100	7400	Its shadow falls on Earth.	=GOOGLETRANSLATE(D4,"en","es")	
+4	7800	9400	The sky grows dark.	=GOOGLETRANSLATE(D5,"en","es")	
+5	9200	10500	A ring of light surrounds the Moon.	=GOOGLETRANSLATE(D6,"en","es")	
+6	13300	17100	That glow is the corona.	=GOOGLETRANSLATE(D7,"en","es")	

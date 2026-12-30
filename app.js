@@ -17,6 +17,7 @@ $('stars').innerHTML = Array.from({length:205},(_,i) => {
 $('rays').innerHTML = Array.from({length:300},(_,i) =>
   '<path transform="rotate('+i*1.2+')" d="M0 110V'+(115+random()*35+(i%10?0:30))+'" stroke="'+(i%3?'#ff9544':'#ffe2a1')+'" stroke-width="'+(i%4?1:2)+'"/>').join('')
 
+let english, spanish, sourceName
 let cues, plan, limit, span, now, original, frame, last, visible, issues
 const locks = new Set()
 const sec = ms => (ms/1000).toFixed(3)
@@ -59,7 +60,7 @@ function mode(raw){
   original = raw
   $('raw').setAttribute('aria-pressed',raw)
   $('fixed').setAttribute('aria-pressed',!raw)
-  $('monitor').textContent = (raw ? 'Original' : 'Repaired')+(cues===sample?'':' · Test scene')
+  $('monitor').textContent = (raw ? 'Original' : 'Repaired')+(english===sample?'':' · Test scene')
   visible = null
   draw()
 }
@@ -222,7 +223,12 @@ function update(){
   mode(!plan.output)
 }
 function load(c,name,duration){
-  cues=c
+  cues=english=c
+  sourceName=name
+  spanish=null
+  $('languages').hidden=true
+  $('caption').lang=$('rows').lang='en'
+  $('sheetPaste').value=''
   $('name').textContent=name
   $('duration').value=duration
   $('rate').value=15
@@ -252,10 +258,74 @@ $('apply').onclick = async () => {
 }
 $('save').onclick = () => {
   if (!plan.output) return
+  download(Timing.serialize(plan.output),'application/x-subrip',$('name').textContent.replace(/\.srt$/i,'')+'-repaired.srt')
+}
+function download(data,type,name){
   const a = el('a','')
-  a.href=URL.createObjectURL(new Blob([Timing.serialize(plan.output)],{type:'application/x-subrip;charset=utf-8'}))
-  a.download=$('name').textContent.replace(/\.srt$/i,'')+'-repaired.srt'
+  a.href=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}))
+  a.download=name
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+
+const sheetsDialog = $('sheetsDialog')
+function language(es){
+  cues = es ? spanish : english
+  $('caption').lang=$('rows').lang=es?'es':'en'
+  $('name').textContent = es ? sourceName.replace(/\.srt$/i,'')+'-es.srt' : sourceName
+  $('english').setAttribute('aria-pressed',!es)
+  $('spanish').setAttribute('aria-pressed',es)
+  update()
+}
+$('english').onclick = ()=>language(false)
+$('spanish').onclick = ()=>language(true)
+function setSpanish(track,origin){
+  spanish=track
+  $('origin').textContent=origin
+  $('languages').hidden=false
+  language(true)
+  sheetsDialog.close()
+  $('spanish').focus()
+}
+$('sheetsOpen').onclick = ()=>{
+  pause()
+  $('sheetSource').textContent=sourceName+' · '+english.length+' English cues'
+  $('rangeLabel').textContent='Paste A1:F'+(english.length+1)+' back here'
+  $('sheetsExample').hidden=$('fixtureNote').hidden=english!==sample
+  $('manualCopy').hidden=true
+  $('manualCopy').value=$('sheetError').textContent=$('copyStatus').textContent=''
+  let problem=''
+  try { Sheets.template(english) } catch(error){ problem=error.message }
+  $('copySheet').disabled=$('downloadSheet').disabled=!!problem
+  $('copyStatus').textContent=problem
+  sheetsDialog.showModal()
+  sheetsDialog.scrollTop=0
+}
+$('sheetsExample').onclick = ()=>{
+  if (english===sample) setSpanish(Sheets.fixture(sample),'Local reviewed example · Eclipse')
+}
+$('copySheet').onclick = async ()=>{
+  const data=Sheets.template(english)
+  try {
+    await navigator.clipboard.writeText(data)
+    $('copyStatus').textContent='Copied. Paste into A1 of a blank sheet.'
+  } catch {
+    $('copyStatus').textContent='Clipboard unavailable. Copy the selected template manually.'
+    $('manualCopy').hidden=false
+    $('manualCopy').value=data
+    $('manualCopy').focus()
+    $('manualCopy').select()
+  }
+}
+$('downloadSheet').onclick = ()=>download(Sheets.template(english),'text/tab-separated-values','CounterCue-en-es.tsv')
+$('sheetPaste').oninput = ()=>{ $('sheetError').textContent='' }
+$('loadSheet').onclick = ()=>{
+  try {
+    const track=Sheets.approved($('sheetPaste').value,english)
+    setSpanish(track,'Spanish from column F · Local copy')
+  } catch(error){
+    $('sheetError').textContent=error.message
+    $('sheetPaste').focus()
+  }
 }
 reset()

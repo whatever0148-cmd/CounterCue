@@ -2,15 +2,31 @@
 
 [Open the live demo](https://whatever0148-cmd.github.io/CounterCue/)
 
-![The CounterCue interface](preview.jpg)
+[86 second walkthrough](https://youtu.be/H9JEZCuvJzc) · [Captions](Walkthrough.srt) · [Presentation](CounterCue.pdf)
+
+![Repaired Spanish eclipse captions](preview.jpg)
+
+**Reproduce the Sheets test.** Open the default eclipse lesson, choose **Google Sheets** and paste the [six completed rows](Eclipse-example.tsv) including the header. Compare the exported result with [Eclipse-es.srt](Eclipse-es.srt). For a fresh translation use the [blank template](CounterCue-en-es.tsv).
 
 A subtitle timing bench for short lessons. Bring an existing SRT and find out whether its words can fit the time available. The eclipse lesson opens ready to try.
 
 ## Run locally
 
-Open **index.html** in a current desktop or mobile browser. Keep app.js, timing.js and style.css next to it. No install, server, network, microphone or account is needed. Files stay in the tab. Reloading discards edits.
+Open **index.html** in a current desktop or mobile browser. Keep app.js, sheets.js, timing.js and style.css alongside it. Editing and the local Spanish example work offline without an account. Reloading discards edits.
 
-## Give it a minute
+## Two languages on the same timeline
+
+Imagine a Miami science club preparing Spanish captions for an English eclipse lesson. The club is hypothetical. No user study was conducted.
+
+For an offline comparison, choose **Reset example**, open the **Google Sheets** dialog and select **Try local reviewed Spanish example**. The first approved line is “Mira la Luna.” The six captions use the same original times in both languages. With 18 seconds and a limit of 15 characters per second, measured total movement across starts and ends was **2.167 s in Spanish** and **2.834 s in English**. Each track had four flagged captions before repair. These figures measure timing alone.
+
+For your own review, choose **Copy template** and paste into A1 in a blank Google Sheet. **Keep private captions out of Google Sheets.** Google processes what you paste there. GOOGLETRANSLATE drafts Spanish in E. Compare each draft with the English in D and type your approved wording in F for every row. Keep A through D unchanged. Paste all six columns including the header back into CounterCue and choose **Validate & repair Spanish**. The app checks the source and requires F. It cannot verify the translation or who approved it. Switch languages to download each repaired SRT separately.
+
+See the [Google Sheets guide](SHEETS.md) for the template, privacy limits and import fallback.
+
+## Try the English lesson
+
+Choose **Reset example** first.
 
 1. Scrub to 2.500 seconds and switch between **Original** and **Repaired**. Two lines compete in the original. The repaired track shows one. The orange stripes flag timing issues. The cue sheet explains them in text.
 2. Select a cue to jump to its start. Left and right arrows on the timeline move 100 milliseconds. Hold Shift for a single millisecond. Play advances a silent test scene. The timeline spans both tracks so the original remains visible beyond a shorter duration.
@@ -22,9 +38,9 @@ Open **index.html** in a current desktop or mobile browser. Keep app.js, timing.
 
 A file can pass every timing check while a sentence appears too early. **Review cue** jumps to the start or end that moved furthest. Switch to Original at the same instant and compare. Check the sound in your source video before accepting the change.
 
-Try the [81 captions from our own walkthrough](CounterCue.srt). Set the duration to 135.800 seconds. At 15 characters per second, 41 captions have timing flags. After repair there are zero flags, but cue 74 now starts 1.586 seconds earlier. At 17 characters per second the largest change is 0.524 seconds at cue 22. Neither setting tells us whether viewers can understand the lesson.
+For an internal stress test, import the [81 captions from an earlier walkthrough](CounterCue.srt) and set the duration to 135.800 seconds. At 15 characters per second, repair clears 41 timing flags. **Review cue** jumps to cue 74, which starts 1.586 seconds earlier. At 17 characters per second, repair clears 18 flags and the largest shift is 0.524 seconds earlier at cue 22. Readers get less time at the faster pace. Check both tracks against the recording before sharing.
 
-Run **node qa.js** to repeat the checks, including a one millisecond shortfall and the first duration that permits export. The [six slide presentation](CounterCue.pdf) walks through the eclipse example.
+Run **node qa.js** to repeat the checks, including a one millisecond shortfall and the first duration that permits export. The [six slide presentation](CounterCue.pdf) covers the eclipse lesson and the walkthrough timing comparison.
 
 ## What the numbers mean
 
@@ -44,8 +60,8 @@ For feasible stretches, subtract the accumulated minimum reading time from every
 
 Run **node test.js** with Node 24. No packages are required. The suite enumerates three one-character cues on a five-step grid with every lock combination and compares feasibility and cost against a separate exhaustive scheduler. The run matched 27,000 cases, including 8,128 feasible and 18,872 impossible. Further checks cover Unicode, invalid input, round trips, touching intervals and locks.
 
-See [development notes](DEVELOPMENT.md), [mini pitch](presentation/README.md) and [submission draft](Devpost.md). A video is separate from this source package.
+See [development notes](DEVELOPMENT.md), [mini pitch](presentation/README.md) and [submission draft](Devpost.md). The walkthrough is hosted separately on YouTube.
 
 ## Credits
 
-Muhammad Ahmad set the campaign and design quality goals. OpenAI Codex created the concept, design, implementation, tests, documentation and demos, including the sample lesson and original SVG artwork.
+Muhammad Ahmed set the campaign and design quality goals. OpenAI Codex created the concept, design, code, tests, documentation, demos, sample lesson and original SVG artwork. Google Text-to-Speech provided the walkthrough narration. GOOGLETRANSLATE supplies drafts in Sheets.
